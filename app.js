@@ -8,6 +8,7 @@ function createApp({ sessionStore, products, orders } = {}) {
   app.set('view engine', 'ejs');
   app.set('views', path.join(__dirname, 'view'));
   if (process.env.NODE_ENV === 'production') app.set('trust proxy', 1);
+  app.get('/health', (_req, res) => res.json({ status: 'ok' }));
   app.use(express.urlencoded({ extended: false, limit: '20kb' }));
   app.use(express.static(path.join(__dirname, 'public')));
   app.use(session({ name: 'julia.sid', secret: process.env.SESSION_SECRET, store: sessionStore, resave: false, saveUninitialized: false, cookie: { httpOnly: true, sameSite: 'lax', secure: process.env.NODE_ENV === 'production', maxAge: 604800000 } }));
